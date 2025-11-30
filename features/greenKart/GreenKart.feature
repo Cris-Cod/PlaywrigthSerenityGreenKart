@@ -42,6 +42,7 @@ Feature: GreenKart Shopping Cart
             | Pumpkin   |
             | Mango     | 
 
+    @BuyProducts
     Scenario Outline: Buy a product
         When the user type "<product>" in the field search products
         And the user increases the quantity to "<quantity>"

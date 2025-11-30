@@ -44,5 +44,5 @@ export const ValidateQuantityInCheckoutPage = () =>
 export const ValidateMessageTanksForOrder = () =>
     Question.about<string>('the order confirmation message', async actor => {
         const messageOrder = await Text.of(ThankYouPage.TxtThankYouOrder).answeredBy(actor);
-        return messageOrder.trim();
+        return messageOrder.replace('\n', ' ').trim();
     });

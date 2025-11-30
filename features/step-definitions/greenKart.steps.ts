@@ -9,6 +9,7 @@ import * as checkoutPageTask from "../../src/task/checkoutPageTask";
 import * as conditionsTask from "../../src/task/conditionsTask";
 import { HomePage } from "../../src/ui/homePage";
 import { CartPage } from "../../src/ui/cartPage";
+import { CheckoutPage } from "../../src/ui/checkoutPage";
 import {ThankYouPage} from "../../src/ui/thankYouPage";
 
 
@@ -60,7 +61,7 @@ When('the user proceeds to checkout', async function () {
 
 When('the user should see the product {string} with quantity {string} in the checkout page', async function (product : string, quantity : string) {
     await actorInTheSpotlight().attemptsTo(
-        Wait.upTo(Duration.ofSeconds(10)).until(CartPage.buttonProceedToCheckout, isVisible()),
+        Wait.upTo(Duration.ofSeconds(10)).until(CheckoutPage.NameProductinCheckout, isVisible()),
         Ensure.that(validate.ValidateProductInCheckoutPage(), includes(product)),
         Ensure.that(validate.ValidateQuantityInCheckoutPage(), includes(quantity)),
         checkoutPageTask.PlaceTheOrder()
@@ -70,7 +71,8 @@ When('the user should see the product {string} with quantity {string} in the che
 When('the user selects {string} and terms and conditions', function (country : string) {
     return actorInTheSpotlight().attemptsTo(
         conditionsTask.selectCountry(country),
-        conditionsTask.acceptTermsAndConditions()
+        conditionsTask.acceptTermsAndConditions(),
+        conditionsTask.proceedButton()
     );
 
 });
